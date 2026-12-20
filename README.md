@@ -4,15 +4,37 @@
 
 A dependency-free C++20 tensor library built from scratch, focused on how tensor operations map onto real hardware: memory layout, cache behaviour and SIMD. The long-term goal is a small neural-network library; the current work is the high-performance foundation underneath it.
 
-## Status: Paused
+## Status
 
-Development is paused while I focus on another project.
+**Implemented:** an N-dimensional `Tensor` core and a tiled, OpenMP-parallel AVX-512 FP32 matrix multiply with a register-blocked 4×32 micro-kernel, verified against a baseline implementation with unit tests and CI.
 
-**Implemented:** the N-dimensional \Tensor` core and a tiled, OpenMP-parallel AVX-512 matrix multiply, verified against a baseline implementation with unit tests and CI.`
+**Results** (AMD Ryzen 9 9900X, Zen 5, FP32, median of 7 runs): 1.31 TFLOPS on 12 cores, 160 GFLOPS on one core.
 
-**Next, when work resumes:** a benchmark harness measuring the tiled AVX-512 GEMM against the baseline and the CPU's theoretical peak, then register-blocked micro-kernels.
+**Next:** packed panels to fix slowdowns at power-of-two sizes, then fused kernels and a graph IR.
 
 Design research and paper notes are kept in the [Research Log](./docs/learning_process.md).
+
+## Benchmark results
+
+AMD Ryzen 9 9900X (Zen 5), FP32, square matrices, median GFLOPS.
+12-core runs use 24 threads (SMT on), unpinned.
+
+| Size  | 1 core | 12 cores |
+|------:|-------:|---------:|
+| 1000  | 144    | 504      |
+| 1024  | 86     | 423      |
+| 2000  | 127    | 828      |
+| 2048  | 88     | 785      |
+| 3000  | 147    | 1,238    |
+| 4000  | 146    | 982      |
+| 4096  | 91     | 843      |
+| 5000  | 160    | 1,269    |
+| 6000  | 141    | 1,311    |
+| 8000  | 147    | 1,295    |
+| 10000 | 140    | 1,252    |
+
+Medians of 7 runs (3 for single-core runs at 8000 and above).
+Power-of-two sizes run about a third slower on one core; packed panels are the planned fix.
 
 ## Approach
 
