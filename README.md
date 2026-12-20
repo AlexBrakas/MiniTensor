@@ -14,6 +14,28 @@ A dependency-free C++20 tensor library built from scratch, focused on how tensor
 
 Design research and paper notes are kept in the [Research Log](./docs/learning_process.md).
 
+## Benchmark results
+
+AMD Ryzen 9 9900X (Zen 5), FP32, square matrices, median GFLOPS.
+12-core runs use 24 threads (SMT on), unpinned.
+
+| Size  | 1 core | 12 cores |
+|------:|-------:|---------:|
+| 1000  | 144    | 504      |
+| 1024  | 86     | 423      |
+| 2000  | 127    | 828      |
+| 2048  | 88     | 785      |
+| 3000  | 147    | 1,238    |
+| 4000  | 146    | 982      |
+| 4096  | 91     | 843      |
+| 5000  | 160    | 1,269    |
+| 6000  | 141    | 1,311    |
+| 8000  | 147    | 1,295    |
+| 10000 | 140    | 1,252    |
+
+Medians of 7 runs (3 for single-core runs at 8000 and above).
+Power-of-two sizes run about a third slower on one core; packed panels are the planned fix.
+
 ## Approach
 
 Each component goes through four stages:
