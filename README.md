@@ -4,13 +4,13 @@
 
 A dependency-free C++20 tensor library built from scratch, focused on how tensor operations map onto real hardware: memory layout, cache behaviour and SIMD. The long-term goal is a small neural-network library; the current work is the high-performance foundation underneath it.
 
-## Status: Paused
+## Status
 
-Development is paused while I focus on another project.
+**Implemented:** an N-dimensional `Tensor` core and a tiled, OpenMP-parallel AVX-512 FP32 matrix multiply with a register-blocked 4×32 micro-kernel, verified against a baseline implementation with unit tests and CI.
 
-**Implemented:** the N-dimensional \Tensor` core and a tiled, OpenMP-parallel AVX-512 matrix multiply, verified against a baseline implementation with unit tests and CI.`
+**Results** (AMD Ryzen 9 9900X, Zen 5, FP32, median of 7 runs): 1.31 TFLOPS on 12 cores, 160 GFLOPS on one core.
 
-**Next, when work resumes:** a benchmark harness measuring the tiled AVX-512 GEMM against the baseline and the CPU's theoretical peak, then register-blocked micro-kernels.
+**Next:** packed panels to fix slowdowns at power-of-two sizes, then fused kernels and a graph IR.
 
 Design research and paper notes are kept in the [Research Log](./docs/learning_process.md).
 
