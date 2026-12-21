@@ -55,6 +55,35 @@ target_link_libraries(RunTensorTests PRIVATE MiniTensor)
 # Register the executable with CTest
 add_test(NAME TensorModuleTest COMMAND RunTensorTests)
 
+# --- Benchmarks ---
+# Baseline kernels are compiled into the benchmark only, never into the library
+add_executable(BenchMatmul
+    bench/bench_matmul.cpp
+    src_baseline/TensorBaseline.cpp
+)
+target_link_libraries(BenchMatmul PRIVATE MiniTensor)
+
+# Lets the benchmark report which build it is measuring
+if(MINITENSOR_AVX512)
+    target_compile_definitions(BenchMatmul PRIVATE MINITENSOR_AVX512_BUILD)
+endif()
+
+add_executable(BenchSweep
+    bench/bench_sweep.cpp
+    src_baseline/TensorBaseline.cpp
+)
+target_link_libraries(BenchSweep PRIVATE MiniTensor)
+if(MINITENSOR_AVX512)
+    target_compile_definitions(BenchSweep PRIVATE MINITENSOR_AVX512_BUILD)
+endif()
+
+option(MINITENSOR_BENCH_OPENBLAS "Also time OpenBLAS sgemm in BenchSweep" OFF)
+if(MINITENSOR_BENCH_OPENBLAS)
+    find_package(OpenBLAS CONFIG REQUIRED)
+    target_link_libraries(BenchSweep PRIVATE OpenBLAS::OpenBLAS)
+    target_compile_definitions(BenchSweep PRIVATE MINITENSOR_HAVE_OPENBLAS)
+endif()
+
 # --- INSTALL STEP ---
 # This creates the final, distributable package.
 install(TARGETS MiniTensor 
