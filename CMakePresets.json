@@ -46,6 +46,23 @@
             }
         },
         {
+            "name": "x64-release-avx512",
+            "displayName": "x64 Release (AVX-512)",
+            "inherits": "x64-release",
+            "cacheVariables": {
+                "MINITENSOR_AVX512": "ON",
+                "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG /Zi",
+                "CMAKE_EXE_LINKER_FLAGS_RELEASE": "/DEBUG /OPT:REF /OPT:ICF"
+            }
+        },
+        {
+            "name": "x64-release-avx512-blas",
+            "displayName": "x64 Release (AVX-512 + OpenBLAS)",
+            "inherits": "x64-release-avx512",
+            "toolchainFile": "C:/vcpkg/scripts/buildsystems/vcpkg.cmake",
+            "cacheVariables": { "MINITENSOR_BENCH_OPENBLAS": "ON" }
+        },
+        {
             "name": "x86-debug",
             "displayName": "x86 Debug",
             "inherits": "windows-base",

@@ -21,20 +21,22 @@ AMD Ryzen 9 9900X (Zen 5), FP32, square matrices, median GFLOPS.
 
 | Size  | 1 core | 12 cores |
 |------:|-------:|---------:|
-| 1000  | 144    | 504      |
-| 1024  | 86     | 423      |
-| 2000  | 127    | 828      |
-| 2048  | 88     | 785      |
-| 3000  | 147    | 1,238    |
-| 4000  | 146    | 982      |
-| 4096  | 91     | 843      |
-| 5000  | 160    | 1,269    |
-| 6000  | 141    | 1,311    |
-| 8000  | 147    | 1,295    |
-| 10000 | 140    | 1,252    |
+| 1000  | 139    | 494      |
+| 1024  | 87     | 435      |
+| 2000  | 132    | 795      |
+| 2048  | 88     | 809      |
+| 3000  | 144    | 1,251    |
+| 4000  | 145    | 1,045    |
+| 4096  | 90     | 827      |
+| 5000  | 158    | 1,227    |
+| 6000  | 139    | 1,277    |
+| 8000  | 144    | 1,294    |
+| 10000 | 137    | 1,262    |
 
+Measured FMA ceiling: 358 GFLOPS on one core, about 4,000 on all 12.
 Medians of 7 runs (3 for single-core runs at 8000 and above).
-Power-of-two sizes run about a third slower on one core; packed panels are the planned fix.
+Power-of-two sizes run about a third slower on one core at large sizes.
+Raw data: `bench/bench_sweep.csv`.
 
 ## Approach
 
